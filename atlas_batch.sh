@@ -5,12 +5,13 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --time=40:00:00
 #SBATCH --mail-type=END,FAIL
-#SBATCH --output=R-%x.%j.out
-#SBATCH --error=R-%x.%j.err
+#SBATCH --output=logs/R-%x.%j.out
+#SBATCH --error=logs/R-%x.%j.err
 
 # Run from the script directory so .env and default Parquet paths resolve
 # on the compute node, regardless of where sbatch was launched.
-cd "$(dirname "$(readlink -f "$0")")"
+# cd "$(dirname "$(readlink -f "$0")")"
+cd /users/PAS2905/coraalbers/ag/variant-effects-ag2
 
 # Large checkpoints: uncomment and point at project space.
 # Home (/users) fills up; scratch (/fs/scratch) is purged.
