@@ -362,7 +362,6 @@ bed_df = filter_bed_regions_to_gene_window(
     gene_symbol=TARGET_GENE_SYMBOL,
     window_size_bp=dna_client.SEQUENCE_LENGTH_1MB,
 )
-bed_df
 
 
 # # Helper Functions to Pull AVI & Raw Track Scores (Filtered to LMNA for Gene-Level Scorers)
