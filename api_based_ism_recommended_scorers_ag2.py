@@ -27,7 +27,7 @@ CHUNK_BP        = 500   # bp per score_ism_variants() call
 SEQ_LENGTH      = 1_048_576 #model input/context window
 CALL_TIMEOUT_S  = 1000
 MAX_WORKERS     = 16    # parallelism on AG's end. internal score_ism_variants concurrency per call
-TISSUE_ONTOLOGY = "UBERON:0002084"  # LV
+TISSUE_ONTOLOGY = "UBERON:0000948_CL:0002098"  # LV
 SCORED_COL = "scored"
 SCORES_CSV = str(Path(__file__).parent / f"lmna_noncoding_ag2/lmna_ism_{ISM_START}_{ISM_END}_{SEQ_LENGTH}_ag2_filt_tracks.csv")
 # Dynamically picks up every non-empty AG_API_KEY_<N> env var present, in
@@ -180,7 +180,7 @@ def run_one_piece(api_key, chunk_start, chunk_end, out_queue):
     model = dna_client.create(api_key)
     ism_interval = genome.Interval(CHROM, chunk_start, chunk_end)
     LMNA_INTERVAL = genome.Interval('chr1', 156_082_572, 156_140_081)
-    seq_interval = LMNA_INTERVAL.resize(SEQ_LENGTH)
+    seq_interval = LMNA_INTERVAL.resize(dna_client.SEQUENCE_LENGTH_1MB)
 
     print(f"  [worker] start {CHROM}:{chunk_start}-{chunk_end}  "
           f"ism={ism_interval}  seq={seq_interval}  "
