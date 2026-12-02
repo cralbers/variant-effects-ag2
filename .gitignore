@@ -1,11 +1,18 @@
-*.err
-*.out
-*.parquet
-analysis_outputs/
+# general
 .ipynb_checkpoints/
 .env
 .cursor/
 logs/
 __pycache__/
+
+
+# OSC
 lmna_noncoding_ag2/
 old/
+clinvar_analysis/*.vcf
+clinvar_analysis/clinvar_BLB_scores/
+clinvar_analysis/clinvar_PLP_scores/
+*.err
+*.out
+*.parquet
+analysis_outputs/
