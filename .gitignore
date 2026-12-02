@@ -10,8 +10,8 @@ __pycache__/
 lmna_noncoding_ag2/
 old/
 clinvar_analysis/*.vcf
-clinvar_analysis/clinvar_BLB_scores/
-clinvar_analysis/clinvar_PLP_scores/
+clinvar_analysis/clinvar_blb_scores/
+clinvar_analysis/clinvar_plp_scores/
 *.err
 *.out
 *.parquet
