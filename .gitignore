@@ -16,3 +16,8 @@ clinvar_analysis/clinvar_plp_scores/
 *.out
 *.parquet
 analysis_outputs/
+clinvar_analysis/vcfs
+clinvar_analysis/figs
+clinvar_analysis/*.vcf.gz
+clinvar_analysis/*.csv
+clinvar_analysis/hg38.chrom.sizes
