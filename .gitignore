@@ -23,3 +23,5 @@ clinvar_analysis/*.vcf.gz
 clinvar_analysis/*.csv
 clinvar_analysis/hg38.chrom.sizes
 clinvar_analysis/outputs
+*.csv
+high_impact_nc_variant_scores/
