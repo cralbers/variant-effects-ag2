@@ -4,6 +4,7 @@
 .cursor/
 logs/
 __pycache__/
+plans/
 
 
 # OSC
