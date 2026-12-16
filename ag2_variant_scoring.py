@@ -35,8 +35,19 @@ import pickle
 from tqdm import tqdm
 from pathlib import Path
 from datetime import datetime
+import sys
 BOLD = "\033[1m"
 RESET = "\033[0m"
+
+OUTPUT_FOLDER = str(sys.argv[1])
+os.makedirs(OUTPUT_FOLDER, exist_ok=True)
+
+SCORER_SET = str(sys.argv[2])
+API_KEY = int(sys.argv[3])
+VARIANTS_PARQUET = str(sys.argv[4])
+
+print(f'Output folder: {OUTPUT_FOLDER}')
+print(f'api key number: {API_KEY}')
 
 
 
@@ -56,7 +67,7 @@ def lastrun():
     print(f"{BOLD}last run:{RESET}", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
 
-dna_model = dna_client.create(API_KEYS[4])
+dna_model = dna_client.create(API_KEYS[API_KEY])
 print('dna model initialized')
 
 lastrun()
@@ -129,7 +140,7 @@ lastrun()
 # In[6]:
 
 
-variants_df = pd.read_parquet("high_impact_nc_variants.parquet", columns=['chromosome', 'position', 'ref', 'alt'])
+variants_df = pd.read_parquet(VARIANTS_PARQUET, columns=['chromosome', 'position', 'ref', 'alt'])
 
 
 # In[7]:
@@ -165,7 +176,12 @@ sequence_length = dna_client.SUPPORTED_SEQUENCE_LENGTHS[
 ]
 
 all_scorers = variant_scorers.RECOMMENDED_VARIANT_SCORERS
-scorer_titles = ['ATAC', 'ATAC_ACTIVE', 'CAGE', 'CAGE_ACTIVE', 'CHIP_HISTONE', 'CHIP_HISTONE_ACTIVE', 'CHIP_TF', 'CHIP_TF_ACTIVE', 'CONTACT_MAPS', 'DNASE', 'DNASE_ACTIVE', 'METHYLATION', 'POLYADENYLATION', 'RNA_SEQ', 'RNA_SEQ_ACTIVE', 'SC_ATAC', 'SC_ATAC_ACTIVE', 'SC_GENE_EXPRESSION', 'SC_GENE_EXPRESSION_ACTIVE', 'SPLICE_JUNCTIONS', 'SPLICE_SITES', 'SPLICE_SITE_USAGE'] # 'SC_GENE_EXPRESSION_DENOISED', 
+scorers_dict = {'1': ['CHIP_HISTONE', 'CHIP_HISTONE_ACTIVE', 'CHIP_TF', 'CHIP_TF_ACTIVE',  ], # 'ATAC', 'ATAC_ACTIVE', 'CAGE', 'CAGE_ACTIVE', 
+                '2': [ 'DNASE_ACTIVE', 'METHYLATION', 'POLYADENYLATION', 'RNA_SEQ', 'RNA_SEQ_ACTIVE', ], # 'CONTACT_MAPS', 'DNASE',
+                '3': ['SC_GENE_EXPRESSION_ACTIVE', 'SPLICE_JUNCTIONS', 'SPLICE_SITES', 'SPLICE_SITE_USAGE'], # 'SC_ATAC', 'SC_ATAC_ACTIVE', 'SC_GENE_EXPRESSION', 
+               } # 'SC_GENE_EXPRESSION_DENOISED', 
+
+scorer_titles = scorers_dict[SCORER_SET]
 
 # print(*all_scorers, sep='\n')
 print('\nALL SCORERS TO BE USED:')
@@ -218,7 +234,7 @@ for k in range(len(scorer_titles)):
     download_predictions = True  # @param { type: "boolean" }
     
     if download_predictions:
-      df_scores.to_csv(f'high_impact_nc_variant_scores/{scorer}.{sequence_length}.scores.csv', index=False)
+      df_scores.to_csv(f'{OUTPUT_FOLDER}/{scorer}.{sequence_length}.scores.csv', index=False)
     #   files.download('variant_scores.csv')
     print('completed')
     dfs.append(results)
