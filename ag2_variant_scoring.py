@@ -67,7 +67,7 @@ def lastrun():
     print(f"{BOLD}last run:{RESET}", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
 
-dna_model = dna_client.create(API_KEYS[API_KEY])
+dna_model = dna_client.create(API_KEYS[API_KEY], timeout=360)
 print('dna model initialized')
 
 lastrun()

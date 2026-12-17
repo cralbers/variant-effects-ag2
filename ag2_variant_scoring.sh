@@ -71,7 +71,7 @@ OUT=high_impact_nc_variant_scores_phred30
 VARIANTS=high_impact_nc_variants_phred30.parquet
 
 for SET in 1 2 3; do
-    python ag2_variant_scoring.py "$OUT" "$SET" "$SET" "$VARIANTS"
+    python ag2_variant_scoring_2.py "$OUT" "$SET" "$SET" "$VARIANTS"
 done
 
 
