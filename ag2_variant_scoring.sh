@@ -67,7 +67,7 @@ source activate py311
 #     done
 # """
 
-OUT=high_impact_nc_variant_scores_phred30
+OUT=high_impact_nc_variant_scores_phred30_2
 VARIANTS=high_impact_nc_variants_phred30.parquet
 
 for SET in 1 2 3; do

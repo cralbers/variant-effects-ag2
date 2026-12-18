@@ -219,16 +219,10 @@ def main() -> None:
     print(f"{BOLD}Number of variants:{RESET} {len(df)}", flush=True)
 
     all_scorers = variant_scorers.RECOMMENDED_VARIANT_SCORERS
-    scorers_dict = {
-        "1": ["CHIP_HISTONE", "CHIP_HISTONE_ACTIVE", "CHIP_TF", "CHIP_TF_ACTIVE"],
-        "2": ["DNASE_ACTIVE", "METHYLATION", "POLYADENYLATION", "RNA_SEQ", "RNA_SEQ_ACTIVE"],
-        "3": [
-            "SC_GENE_EXPRESSION_ACTIVE",
-            "SPLICE_JUNCTIONS",
-            "SPLICE_SITES",
-            "SPLICE_SITE_USAGE",
-        ],
-    }
+    scorers_dict ={'1': ['ATAC', 'ATAC_ACTIVE', 'CAGE', 'CAGE_ACTIVE', 'CHIP_HISTONE', 'CHIP_HISTONE_ACTIVE', 'CHIP_TF', 'CHIP_TF_ACTIVE',  ],
+                '2': ['CONTACT_MAPS', 'DNASE', 'DNASE_ACTIVE', 'METHYLATION', 'POLYADENYLATION', 'RNA_SEQ', 'RNA_SEQ_ACTIVE', ],
+                '3': ['SC_ATAC', 'SC_ATAC_ACTIVE', 'SC_GENE_EXPRESSION', 'SC_GENE_EXPRESSION_ACTIVE', 'SPLICE_JUNCTIONS', 'SPLICE_SITES', 'SPLICE_SITE_USAGE'], 
+               } # 'SC_GENE_EXPRESSION_DENOISED', 
     if scorer_set not in scorers_dict:
         raise ValueError(f"Invalid SCORER_SET {scorer_set!r}; expected one of {list(scorers_dict)}.")
 
